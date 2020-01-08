@@ -1,10 +1,10 @@
 Welcome to the viaduct wiki!
-
 To do:
 
 * Refactor surface language
   * distinguish syntactically between pre- and post-ANF nodes
   * functions
+  * generic wrapper to add locations (e.g. for variables, assignables, temporaries)
   * higher-order functions (using something like defunctionalization?)
   * label parameters (generics)
   * custom datatypes
