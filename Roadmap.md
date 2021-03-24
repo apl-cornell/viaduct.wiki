@@ -25,6 +25,7 @@ Allow storage of data to persist across multiple executions of a Viaduct program
 Possible implementations:
 
 * input/output to "fake" hosts. To read persisted value `x`, do `input x`; to write to `x`, do `output e to x`.
+* `persistent` annotations on declarations: e.g. `persistent var x: int{A}`
 
 ## Cost Profiling
 
