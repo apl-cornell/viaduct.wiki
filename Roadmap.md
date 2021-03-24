@@ -8,7 +8,7 @@ Necessary to support more complicated replication schemes (e.g. quorum replicati
 
 Extend source language and label inference algorithm.
 
-See Silei's writeup: TODO add link
+See Silei's writeup: [[/files/silei-delegation-writeup.pdf]]
 
 ### Persistence
 
