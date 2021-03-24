@@ -1,20 +1,55 @@
-Welcome to the viaduct wiki!
-To do:
+## Language Extensions
 
-* Refactor surface language
-  * distinguish syntactically between pre- and post-ANF nodes
-  * functions
-  * generic wrapper to add locations (e.g. for variables, assignables, temporaries)
-  * higher-order functions (using something like defunctionalization?)
-  * label parameters (generics)
-  * custom datatypes
-  * availability labels
-* Unify protocols and processes (?)
-* Move syntactic constraints to cost model
-  * model impossible protocols as having infinite cost
-* Keep metadata (`isLoopGuard`, etc) in a context object updated by a visitor during protocol selection
-  * remove metadata from AST nodes
-* Remove PDG; protocol selection is over assignables (storage) and temporaries (computation)
-* Viaduct runtime
-  * networking layer
-  * interface to add new protocol runtimes
+### Availability Labels
+
+Necessary to support more complicated replication schemes (e.g. quorum replication) and crypto with availability guarantees (e.g. MPC with output fairness).
+
+### Delegation
+
+Extend source language and label inference algorithm.
+
+See Silei's writeup: TODO add link
+
+### Persistence
+
+Allow storage of data to persist across multiple executions of a Viaduct program.
+
+Possible implementations:
+
+* input/output to "fake" hosts. To read persisted value `x`, do `input x`; to write to `x`, do `output e to x`.
+
+### Placement Annotations
+
+Some protocols that support offloading storage, like ORAM or SGX, would need annotations to indicate programmer intent to offload storage to a particular machine.
+
+## Cost Profiling
+
+### Circuit Optimizations
+
+### Static Circuit Generation
+
+Current implementation of ABY back end incurs overhead because of dynamic circuit generation. Can avoid this overhead cost by statically generating the circuit ahead of timeDoing this would involve partially evaluating the compiled program to unroll loops and whatnot.
+
+### Multiple Outputs
+
+Current implementation of ABY back end can only support execution of circuits with one output gate, whic (see `k-means` example in PLDI 2021 paper). 
+
+## New Backends
+
+### Hash-and-Salt
+
+Can store salted hashes of data. The host performing storage should not be able to access the cleartext value of the data. The protocol can support equality checks between salted hashes and cleartext data.
+
+Motivated by the password example, where the natural implementation is to store the password as a salted hash.
+
+### ORAM
+
+What are the labels?
+
+Also need to find a library implementation. Might be easy enough to implement on our own.
+
+### Malicious MPC
+
+Need to find a library. SCALE-MAMBA is it's own virtual machine, unfortunately; maybe there is a library implementation of SPDZ?
+
+### Trusted Enclaves (SGX) 
