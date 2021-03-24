@@ -59,7 +59,7 @@ Also need to find a library implementation. Might be easy enough to implement on
 
 ### Malicious MPC
 
-Need to find a library. SCALE-MAMBA is it's own virtual machine, unfortunately; maybe there is a library implementation of SPDZ?
+Need to find a library. SCALE-MAMBA is its own virtual machine, unfortunately; maybe there is a library implementation of SPDZ?
 
 ### Private Set Intersection
 
