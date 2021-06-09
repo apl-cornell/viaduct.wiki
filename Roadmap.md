@@ -29,7 +29,7 @@ Possible implementations:
 
 ## Cost Profiling
 
-Given a particular workload, determine whether to offload storage to remote machines and require the use of protocols like SGX or ORAM. Would require knowledge about the size of inputs and then analysis to see how that propagates computation cost throughout the program.
+Given a particular workload, determine whether to offload storage to remote machines and require the use of protocols like SGX, ORAM, or FHE. Would require knowledge about the size of inputs and then analysis to see how that propagates computation cost throughout the program.
 
 ## Circuit Optimizations
 
@@ -50,6 +50,10 @@ Current implementation of ABY back end can only support execution of circuits wi
 Can store salted hashes of data. The host performing storage should not be able to access the cleartext value of the data. The protocol can support equality checks between salted hashes and cleartext data.
 
 Motivated by the password example, where the natural implementation is to store the password as a salted hash.
+
+### FHE
+
+Would look something similar to MPC, but has different performance characteristics (high compute cost, low communication overhead).
 
 ### ORAM
 
