@@ -8,6 +8,13 @@ Necessary to support more complicated replication schemes (e.g. quorum replicati
 
 Need to support datatypes like `Set` for protocols like PSI. Might also want to support user-defined datatypes, which would look like restricted version of classes.
 
+### Downgrade Inference
+
+Currently, downgrading boundaries must be explicitly defined in Viaduct source programs. It would be nice to determine these downgrading boundaries, which would make the effective label annotation burden of Viaduct programs to be zero---then the only labels that need to be written are the authority labels in the host configuration, which encodes the trust assumptions between parties. [Prior work][opt-mpc] have used knowledge-based inference to determine what parts of an MPC computation can be hoisted out to plaintext computation. [Recent work][belief-programming] on "belief-programming" might also be relevant to determining downgrading boundaries.
+
+[opt-mpc]: https://dl.acm.org/doi/10.1145/2465106.2465117
+[belief-programming]: https://dl.acm.org/doi/10.1145/3428268
+
 ### Delegation
 
 Extend source language and label inference algorithm.
