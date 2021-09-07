@@ -1,5 +1,3 @@
-# Static Circuit Generation
-
 There have been two approaches to execute circuits in previous work.
 
 First, which is used by the overwhelming majority of existing work, is to do static circuit generation. This limits the possible programs that can be compiled to those with statically determined control flow. Thus certain programs e.g. battleship which depend on dynamic inputs for control flow cannot be compiled.
