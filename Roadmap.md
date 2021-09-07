@@ -42,7 +42,7 @@ Given a particular workload, determine whether to offload storage to remote mach
 
 Eliminate sources of overhead of ABY (MPC) back end.
 
-### Static Circuit Generation
+### [[Static Circuit Generation]]
 
 Current implementation of ABY back end must compute transitive dependencies of an output gate, which can be costly if circuit is large. This dependency computation performs a topological sort of circuit components, and then builds the ABY circuit according to this order. Can avoid this overhead cost by statically generating the circuit ahead of time. Doing this would involve partially evaluating the compiled program to unroll loops and whatnot. (Building a good topological sort algorithm might help in the short term -- see the Polyglot dataflow analysis code.)
 
