@@ -1,4 +1,4 @@
-# 101 - Viaduct - Circuit Generation
+# Static Circuit Generation
 
 There have been two approaches to execute circuits in previous work.
 
